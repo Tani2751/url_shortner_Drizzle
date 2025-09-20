@@ -1,0 +1,15 @@
+
+
+<header>
+    <h1>my website</h1>
+    <nav>
+        <% let links = ['home', 'login', 'register'] %>
+        <ul>
+            <% links.forEach(link => { %>
+            <li>
+                <a href="/"><%= link %></a>
+            </li>
+            <% }) %>
+        </ul>
+    </nav>
+</header>

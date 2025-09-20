@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1>Project - T</h1>
+    </div>
+    <ul id="header-list">
+      
+      <% if(!user) {%>
+        <li>
+          <a href="/auth/login">Login</a>
+        </li>
+        <li>
+          <a href="/auth/register">Registration</a>
+       </li>
+      <%} else {%>
+        <li>
+          <a href="/auth/logout">Logout</a>
+       </li>
+      <%}%>
+    </ul>
+
+  </header>
+  
+  <div class="main-container">
+    <h2>Sign up</h2>
+    <div id="sec-main-conatiner">
+        <div id="login-div">
+          <img id="login-img" src="/login.png">
+        </div>
+        
+        <div id="form-main-container">
+            <form action="/auth/register" method="post">
+              <div id="form-container">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" placeholder="Enter username" required />
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="Enter email" required />
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter password" required />
+                <% if (locals.errors && locals.errors.length > 0) { %>
+                  <div id="success-banner" class="banner b-error">
+                    <% locals.errors.forEach(function(error) { %>
+                      <%= error %>
+                    <% }) %>
+                  </div>
+                  <script>
+                    setTimeout(() => {
+                      let banner = document.getElementById('success-banner');
+                      if (banner) {
+                        banner.style.display = 'none';
+                      }
+                    }, 3000);
+                  </script>
+                <% } %>
+                
+               <% if (success && success.length > 0) {%>
+                  <div class="banner b-success">
+                    <%= success%>
+                  </div>
+                  <p>You will be redirected to login Page in 3 seconds...</p>
+                  <script>
+                    setTimeout(() => {
+                      window.location.href = "/auth/login";
+                    }, 5000); // 3 seconds
+                  </script>
+                <% }%>
+                <button type="submit">sign in</button>
+              </div>
+            </form>
+        </div>
+      </div>     
+    </div>
+
+
+ 
+  </div> 
+</body>
+</html>

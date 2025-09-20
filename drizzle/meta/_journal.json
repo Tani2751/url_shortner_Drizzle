@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1756905390492,
+      "tag": "0000_busy_stryfe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1757075715524,
+      "tag": "0001_perfect_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1757075861655,
+      "tag": "0002_wealthy_captain_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1757766807782,
+      "tag": "0003_relation_with_user_and_shortlink_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1758215766786,
+      "tag": "0004_greedy_zarek",
+      "breakpoints": true
+    }
+  ]
+}

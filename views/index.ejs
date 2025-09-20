@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<body> 
+    <header class="header">
+        <div>
+            <h1>Project - T</h1>
+        </div>
+            <ul id="header-list">
+            <% if(!user) {%>
+                <li>
+                    <a href="/auth/login">Login</a>
+                </li>
+                <li>
+                    <a href="/auth/register">Registration</a>
+                </li>
+                <li>
+                    <a href="/shortner">Home</a>
+                </li>
+            <%} else { %>
+                <li>
+                    <a href="/auth/logout">Logout</a>
+                </li>
+            <% } %>
+        </ul>
+    </header>
+
+    <div class="container">
+        <h2>URL Shortener</h2>
+        <!-- onsubmit="handleSubmit(event) -->
+        <form class="form" method="post" action="/shortner">
+            <div id="form-sub-div">
+                <div class="field-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z"/></svg>
+                    <input class="input" type="url" id="URL" name="url" placeholder="Enter URL" required />           
+                </div>
+                <div class="field-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M320-240 80-480l240-240 57 57-184 184 183 183-56 56Zm320 0-57-57 184-184-183-183 56-56 240 240-240 240Z"/></svg>
+                    <input class="input" type="text" id="shortcode" name="shortcode" placeholder="Enter custom short code" required/>
+                </div>
+                <% if (locals.errors && locals.errors.length > 0) {%>
+                    <div id="success-banner" class="banner b-error">
+                        <% locals.errors.forEach((error) => { %>
+                            <p><%= error %></p> 
+                        <%})%>
+                    </div> 
+                    <script>
+                        setTimeout(() => {
+                            let banner = document.getElementById('success-banner');
+                            if (banner) {
+                                banner.style.display = 'none';
+                            }
+                        }, 3000);     
+                    </script>
+                    <%}%>
+
+                <% if (locals.success && locals.success.length > 0) { %>
+                    <div id="success-banner" class="banner b-success">
+                        <% locals.success.forEach(function(msg) { %>
+                            <p><%= msg %></p>
+                        <% }) %>
+                    </div>
+                    <script>
+                        setTimeout(() => {
+                            let banner = document.getElementById('success-banner');
+                            if (banner) {
+                                banner.style.display = 'none';
+                            }
+                        }, 3000);
+                    </script>
+                <% } %>
+                
+                <button id="btn" type="submit">
+                    shorten
+                </button>            
+            </div>                  
+        </form> 
+
+        <div id="list-container">
+                <h3>Shortened URLs :</h3>
+
+                <% if (link.length === 0) {%>
+                    <P id="exist-msg">
+                        No shortlinks exists! 
+                    </P>
+                <%}%>
+
+                <ul id="list"> 
+                    <% link.reverse().slice(0, 4).forEach(({shortCode, url, id}) => { %>
+                        <% if(url.length > 30) {%>
+                            <%url = url.slice(0,50) + '....'%>
+                        <%}%>
+                    <li class="list-item">
+                        <div>
+                            <div>
+                                Short-URL: <a href="<%= url %>" target="_blank"><%= host%>/shortner/<%=shortCode%></a>
+                            </div>
+                            <div>
+                                Actual URL : <a><%= url%></a> 
+                            </div>
+                        </div>
+                        <div class="modifiers">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>
+                            <a href="/shortner/edit/<%= id %>">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5985E1"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+                            </a>
+                            <a href="/shortner/delete/<%= id %>">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#EA3323"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+                            </a>
+                        </div>                
+                    </li>
+                    <br/>
+                    <% })%>
+                </ul>
+        </div>
+    </div>
+</body>
+</html>
