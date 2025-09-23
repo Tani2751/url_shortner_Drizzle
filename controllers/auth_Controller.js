@@ -1,8 +1,8 @@
 
-import { checkUser, saveUser } from "../models/auth_model.js";
+import { checkUser, createSession, saveUser } from "../models/auth_model.js";
 import argon2 from "argon2";
-import { generateToken } from "../services/auth_services.js";
 import { loginUserschema, registerUserschema } from "../validator/auth.validator.js";
+import { createAccessToken, createRefreshToken } from "../services/auth_services.js";
 
 
 export function registerPage(req, res) {
@@ -77,11 +77,48 @@ export async function postLogin(req, res) {
         return res.redirect("/auth/login");
     }
     
-    const token = generateToken({
-        id: user.id,
-        name: user.username
+    // const token = generateToken({
+    //     id: user.id,
+    //     name: user.username
+    // });
+    
+    // res.cookie('access_token', token);
+
+
+    // need to create session first
+    // console.log(user.id, req.clientIp, req.headers["user-agent"] );
+    
+    const session = await createSession({
+        userId: user.id, 
+        ip: req.clientIp,
+        userAgent: req.headers["user-agent"]
     });
-    res.cookie('access_token', token);
+
+    const accessToken = createAccessToken({
+        id: user.id,
+        name:  user.name,
+        email: user.email,
+        sessionId: session.id
+    });
+
+    const refreshToken = createRefreshToken({
+        sessionId: session.id
+    });
+
+    const baseConfig = {httpOnly: true, secure: true};
+
+    res.cookie("access_token", accessToken, {
+        ...baseConfig,
+        maxAge: 15 * 60 * 1000 // 15 minutes
+    });
+
+    res.cookie("refresh_token", refreshToken, {
+        ...baseConfig,
+        maxAge:  7 * 24 * 60 * 60 * 1000 // 7 days 
+        // 7 day / 24 hours/ 60 minutes / 60 secounds / 1000 milisecounds
+
+    })
+
     return res.redirect("/shortner");
 }
 
@@ -95,6 +132,7 @@ export function testPage(req, res) {
 
 export function logout(req, res) {
     res.clearCookie("access_token");
+    res.clearCookie("refresh_token");
     req.flash("success", "Logged out successfully!");
     return res.redirect("/auth/login")
 }

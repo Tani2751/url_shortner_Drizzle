@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm"
 import { db } from "../config/db.js"
-import { user } from "../drizzle/schema.js"
+import { sessionTable, user } from "../drizzle/schema.js"
 
 
 // module to save new registered user into db
@@ -32,5 +32,18 @@ export async function checkUser(_column, value) {
 // which allow uas to js ts code .
 
 // await db.insert(tableName).values([{},{}])
+
+
+export async function createSession({userId, ip, userAgent}) {
+    const [data] = await db.insert(sessionTable).values({
+        userId,
+        ip,
+        userAgent
+    }).$returningId();
+    return data;
+}
+
+
+
 
 

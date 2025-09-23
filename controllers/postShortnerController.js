@@ -10,6 +10,8 @@ import { shortnerScheme } from "../validator/shortner.validator.js";
 
 export async function postShortnerController(req, res) {
     const userID = req.user.id;
+    console.log(userID, '13');
+    
     try {
         const link = await loadLinks(userID);    
         const validateData = shortnerScheme.safeParse(req.body);
